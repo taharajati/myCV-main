@@ -2,6 +2,9 @@ import React, { Suspense, lazy } from 'react';
 import { Helmet } from 'react-helmet';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import Loading from './components/common/Loading';
+import ScrollProgress from './components/common/ScrollProgress';
+import DarkModeToggle from './components/common/DarkModeToggle';
+import BackToTop from './components/common/BackToTop';
 import Nav from './components/nav/Nav';
 
 import './style.css';
@@ -11,7 +14,9 @@ import './responsive.css';
 const Header = lazy(() => import('./components/header/Header'));
 const About = lazy(() => import('./components/about/About'));
 const Skill = lazy(() => import('./components/skill/Skill'));
+const Statistics = lazy(() => import('./components/statistics/Statistics'));
 const Projects = lazy(() => import('./components/projects/Projects'));
+const Blog = lazy(() => import('./components/blog/Blog'));
 const Contact = lazy(() => import('./components/contact/Contact'));
 const Footer = lazy(() => import('./components/footer/Footer'));
 
@@ -25,6 +30,10 @@ const App = () => {
       </Helmet>
 
       <ErrorBoundary>
+        <ScrollProgress />
+        <DarkModeToggle />
+        <BackToTop />
+        
         <Suspense fallback={<Loading />}>
           <section id="home">
             <Header />
@@ -38,6 +47,9 @@ const App = () => {
           </section>
           <section id="projects">
             <Projects />
+          </section>
+          <section id="blog">
+            <Blog />
           </section>
           <section id="contact">
             <Contact />

@@ -14,6 +14,7 @@ import IMG6 from '../../assets/6.png';
 
 const Projects = () => {
   const [expandedProject, setExpandedProject] = useState(null);
+  const [showMore, setShowMore] = useState(false);
 
   const projects = [
     {
@@ -90,14 +91,37 @@ const Projects = () => {
     }
   ];
 
+  const additionalProjects = [
+    {
+      title: 'Real-time Chat App',
+      summary: 'WebSocket-based chat with rooms, typing indicators, and message persistence.',
+      stack: ['React', 'Socket.IO', 'Node.js']
+    },
+    {
+      title: 'Fitness Tracker Dashboard',
+      summary: 'Responsive dashboard with charts, goals, and weekly analytics.',
+      stack: ['React', 'Recharts', 'Tailwind']
+    },
+    {
+      title: 'Travel Landing Page',
+      summary: 'SEO-friendly landing with animations and A/B tested CTA variations.',
+      stack: ['React', 'Framer Motion', 'SCSS']
+    },
+    {
+      title: 'Recipe Finder',
+      summary: 'Search and filter recipes with favorites and offline cache.',
+      stack: ['React', 'TypeScript', 'IndexedDB']
+    }
+  ];
+
   const toggleProject = (index) => {
     setExpandedProject(prevIndex => prevIndex === index ? null : index);
   };
 
   return (
-    <section id="Projects">
+    <section id="projects">
       <h5>My Work</h5>
-      <h2>Projects</h2>
+      <h2>sample Project</h2>
 
       <div className="container projects__container">
         {projects.map((project, index) => (
@@ -146,6 +170,41 @@ const Projects = () => {
             </div>
           </article>
         ))}
+      </div>
+
+      <div className="projects__more container">
+        <button
+          className="projects__more-toggle"
+          onClick={() => setShowMore((v) => !v)}
+          aria-expanded={showMore}
+          aria-controls="projects-more-list"
+        >
+          <span>{showMore ? 'Show Less' : 'Show More Projects'}</span>
+          {showMore ? (
+            <IoIosArrowUp aria-hidden="true" />
+          ) : (
+            <IoIosArrowDown aria-hidden="true" />
+          )}
+        </button>
+
+        <div
+          id="projects-more-list"
+          className={`projects__more-list ${showMore ? 'show' : ''}`}
+          role="region"
+          aria-hidden={!showMore}
+        >
+          {additionalProjects.map((p, i) => (
+            <div key={i} className="projects__more-item">
+              <div className="projects__more-title">{p.title}</div>
+              <div className="projects__more-summary">{p.summary}</div>
+              <div className="projects__more-stack">
+                {p.stack.map((s, si) => (
+                  <span key={si} className="stack-tag">{s}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
